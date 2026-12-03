@@ -14,10 +14,10 @@ jobs:
       SKU2SCENE_DATA_DIR: ${{ github.workspace }}/.ci-data
       SKU2SCENE_MOCK_LATENCY_SCALE: "0"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: "3.15"
       - name: Install ffmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Install into the project .venv (the layout the MCP launcher expects)
