@@ -43,17 +43,20 @@ Tools:
 To go live from the app, change the `env` block of the `sku-to-scene` entry (remove the two rehearsal overrides)
 and restart the MCP server. Live calls are billable.
 
-## Agents (Squad 1.1.0 + Copilot custom agents)
+## Agents (Squad 2.0.0 + Copilot custom agents)
 
 - **Squad members**: `.squad/agents/<name>/charter.md`, routing in `.squad/routing.md`.
 - **Copilot custom agents**: `.github/agents/<name>.agent.md`, addressable as `@retail-merchandiser`,
   `@foundry-router` and `@brand-qa`.
 
-Scaffolded with `@bradygaster/squad-cli` 1.1.0; `.mcp.json` pins that version.
+Scaffolded with `@bradygaster/squad-cli` 1.1.0 and upgraded to 2.0.0 with `squad upgrade`; `.mcp.json` pins
+2.0.0. The upgrade's opt-in stub workflows (`squad-ci`, `squad-release` and others) are not committed, and the
+framework workflows pin newer `actions/checkout` and `actions/github-script` SHAs than Squad's templates, so
+review the diff after any future `squad upgrade`.
 
 ### Copilot Fusion model routing
 
-`.squad/config.json` follows Squad 1.1.0's model-selection layers:
+`.squad/config.json` follows Squad 2.0.0's model-selection layers:
 
 ```json
 { "defaultModel": "hydrafusion", "agentModelOverrides": { "brand-qa": "hydrafusion-max" } }
