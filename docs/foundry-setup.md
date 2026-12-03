@@ -44,7 +44,7 @@ returns (Kling uses the Data Zone SKU). Put the deployment names in the `FOUNDRY
   If the CLI default account is in another tenant, also set `FOUNDRY_SUBSCRIPTION_ID` to your demo subscription.
   This selects the account without changing the CLI default. Subscription selection takes precedence over
   tenant selection because Azure CLI rejects passing both selectors in one token request.
-  The live extra requires `azure-identity>=1.20`, which introduced the subscription selector.
+  The live extra requires `azure-identity>=1.27`; the subscription selector it relies on arrived in 1.20.
   With neither selector, the existing `DefaultAzureCredential` chain is used.
   `FOUNDRY_API_KEY` is an optional alternative only if local auth is enabled on the resource.
 - **A fal.ai `FAL_KEY` is not used.** Existing fal.ai credentials and deployments can't be reused on Foundry.

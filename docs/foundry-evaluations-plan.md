@@ -25,7 +25,7 @@ spike deployments were deleted. No public grader-model allowlist exists, so the 
 1. **Stage A — vision observation.** The `brand-qa-vision` deployment views 4 sampled frames per clip, with
    an approved PIM reference only where supplied. It writes neutral observations, not scores. Output tokens are capped per
    call.
-2. **Stage B — Foundry Evals.** `azure-ai-projects>=2.2.0`, `get_openai_client()` and the Evals API. Text
+2. **Stage B — Foundry Evals.** `azure-ai-projects>=2.11` (with `openai>=3.59`), `get_openai_client()` and the Evals API. Text
    `label_model` graders score the Stage A observations against stage-aware rubrics. Each check runs **three
    times** for the LLM checks; audio signal has one run.
 3. **Routing** is evaluated separately against grounded expected behaviour from `router.py`. It uses no media.
