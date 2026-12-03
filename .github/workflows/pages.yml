@@ -17,17 +17,18 @@ jobs:
       SKU2SCENE_MODE: mock
       SKU2SCENE_QA_EVALUATORS: "off"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: "3.15"
       - name: Install package (no Azure calls)
         run: python -m pip install -e .
       - name: Build curated static site (allowlisted files only, never the repo root)
         run: python scripts/build_site.py --out _site
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          include-hidden-files: true  # keep _site/.nojekyll (v4+ drops dotfiles by default)
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -36,4 +37,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
